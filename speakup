@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Speak Up - نادي اللغات</title>
+<style>
+  :root{
+    --pink:#ffd0df;
+    --blue:#d9eeff;
+    --accent:#ff84b2;
+    --muted:#6b6b6b;
+    --card:#ffffffcc;
+    --radius:16px;
+    --glass: rgba(255,255,255,0.6);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, "Noto Sans", system-ui, -apple-system;
+    background: linear-gradient(180deg,var(--blue),#fff 40%);
+    color:#222;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:28px;
+  }
+
+  /* page container */
+  .site{
+    max-width:980px;
+    margin:0 auto;
+    background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.85));
+    border-radius:20px;
+    box-shadow: 0 8px 30px rgba(10,10,20,0.08);
+    overflow:hidden;
+    border:1px solid rgba(0,0,0,0.04);
+  }
+
+  header{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    padding:20px 28px;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .logo-bubble{
+    width:64px;
+    height:64px;
+    border-radius:14px;
+    background: linear-gradient(135deg,var(--pink),var(--blue));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    color:#5a2233;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    font-size:18px;
+  }
+  .brand{
+    line-height:1;
+  }
+  .brand h1{margin:0;font-size:18px;letter-spacing:0.6px;}
+  .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+  nav{
+    margin-left:auto;
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+  .nav-btn{
+    border:none;
+    background:transparent;
+    padding:8px 10px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+  }
+  .lang-toggle{
+    background:var(--card);
+    padding:8px 12px;
+    border-radius:12px;
+    display:flex;
+    gap:8px;
+    align-items:center;
+  }
+
+  /* hero */
+  .hero{
+    padding:28px;
+    display:flex;
+    gap:20px;
+    align-items:center;
+    border-top:1px solid rgba(0,0,0,0.03);
+  }
+  .hero-left{flex:1}
+  .hero h2{margin:0 0 8px 0;font-size:26px}
+  .hero p{margin:0 0 12px 0;color:var(--muted)}
+  .cta{
+    display:flex;
+    gap:12px;
+  }
+  .btn{
+    border:none;
+    padding:10px 14px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:700;
+  }
+  .btn-pink{background:linear-gradient(90deg,var(--accent),#ff6aa1);color:white}
+  .btn-outline{background:transparent;border:1px solid rgba(0,0,0,0.06)}
+
+  /* sections */
+  section{padding:22px 28px;border-top:1px solid rgba(0,0,0,0.03)}
+  .cards{display:flex;gap:14px;flex-wrap:wrap}
+  .card{
+    background:var(--card);
+    flex:1 1 280px;
+    padding:14px;
+    border-radius:12px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.03);
+    min-width:220px;
+  }
+  .card h3{margin:0 0 8px 0}
+  .small{font-size:13px;color:var(--muted)}
+
+  /* join form */
+  .form{
+    max-width:640px;
+    display:flex;
+    gap:10px;
+    flex-direction:column;
+  }
+  input, textarea, select{
+    padding:10px 12px;
+    border-radius:10px;
+    border:1px solid rgba(0,0,0,0.06);
+    font-size:14px;
+  }
+  .row{display:flex;gap:10px}
+  .row .half{flex:1}
+
+  footer{
+    padding:16px 28px;
+    text-align:center;
+    font-size:13px;
+    color:var(--muted);
+    border-top:1px solid rgba(0,0,0,0.03);
+  }
+
+  /* responsive */
+  @media (max-width:720px){
+    .hero{flex-direction:column;align-items:flex-start}
+    nav{display:none}
+  }
+
+  /* Arabic support when dir=rtl */
+  [dir="rtl"]{
+    direction:rtl;
+  }
+  [dir="rtl"] header{flex-direction:row-reverse}
+  [dir="rtl"] .nav-btn{direction:rtl}
+</style>
+</head>
+<body>
+<div class="site" id="site" dir="ltr">
+  <header>
+    <div class="logo">
+      <div class="logo-bubble">SU</div>
+      <div class="brand">
+        <h1 id="brand-title">Speak Up</h1>
+        <p id="brand-sub">نادي اللغات</p>
+      </div>
+    </div>
+
+    <nav aria-label="Main navigation">
+      <button class="nav-btn" onclick="scrollToId('home')">Home</button>
+      <button class="nav-btn" onclick="scrollToId('about')">About</button>
+      <button class="nav-btn" onclick="scrollToId('languages')">Languages</button>
+      <button class="nav-btn" onclick="scrollToId('join')">Join</button>
+      <button class="nav-btn" onclick="scrollToId('contact')">Contact</button>
+    </nav>
+
+    <div style="margin-left:14px" class="lang-toggle" id="langToggle">
+      <button class="nav-btn" onclick="setLang('en')">EN</button>
+      <button class="nav-btn" onclick="setLang('ar')">العربية</button>
+    </div>
+  </header>
+
+  <div id="home" class="hero">
+    <div class="hero-left">
+      <h2 id="hero-title">Welcome to Speak Up — نادي اللغات</h2>
+      <p id="hero-sub">A cute safe space to practise speaking and make friends. مكان لطيف لتعلم وممارسة اللغات والتعارف.</p>
+      <div class="cta">
+        <button class="btn btn-pink" onclick="scrollToId('join')" id="cta-join">Join the Club — انضم</button>
+        <button class="btn btn-outline" onclick="scrollToId('languages')" id="cta-langs">See Languages — اللغات</button>
+      </div>
+    </div>
+    <div style="width:180px; text-align:center">
+      <svg width="140" height="140" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#ffd0df"/>
+            <stop offset="1" stop-color="#d9eeff"/>
+          </linearGradient>
+        </defs>
+        <rect rx="12" ry="12" width="64" height="64" fill="url(#g)"/>
+        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-weight="700" font-size="18" fill="#5a2233">Speak</text>
+      </svg>
+      <div class="small" style="margin-top:8px">Speak Up — نادي اللغات</div>
+    </div>
+  </div>
+
+  <section id="about">
+    <h2 id="about-title">About — عن النادي</h2>
+    <p id="about-text" class="small">Speak Up is a friendly club where members practice speaking in different languages through games, short conversations and weekly meetups. نحن نادي مرح نتعلم اللغات بالممارسة، ألعاب، ومحاضرات قصيرة وجلسات أسبوعية.</p>
+    <div class="cards" style="margin-top:12px">
+      <div class="card">
+        <h3>Our Mission 🌟</h3>
+        <p class="small">Encourage speaking and confidence. تشجيع على التحدث وبناء الثقة.</p>
+      </div>
+      <div class="card">
+        <h3>Who can join? 👥</h3>
+        <p class="small">Anyone who loves languages — beginners welcome. أي شخص يحب اللغات مسموح.</p>
+      </div>
+      <div class="card">
+        <h3>Schedule ⏰</h3>
+        <p class="small">Weekly meetups and practice sessions. جلسات أسبوعية وممارسات.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="languages">
+    <h2 id="langs-title">Languages — اللغات</h2>
+    <div class="cards" style="margin-top:12px">
+      <div class="card">
+        <h3>English</h3>
+        <p class="small">Conversation practice, topics and games.</p>
+      </div>
+      <div class="card">
+        <h3>Español</h3>
+        <p class="small">Reading short texts and speaking exercises.</p>
+      </div>
+      <div class="card">
+        <h3>Français</h3>
+        <p class="small">Casual chats and pronunciation tips.</p>
+      </div>
+      <div class="card">
+        <h3>Other languages</h3>
+        <p class="small">We can add languages based on member requests.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <h2 id="join-title">Join the Club — انضم للنادي</h2>
+    <p class="small" id="join-sub">Fill this quick form and we'll contact you. اعبّي النموذج وسنتواصل معك.</p>
+
+    <form class="form" onsubmit="handleJoin(event)">
+      <div class="row">
+        <input id="name" placeholder="Your name — اسمك" required />
+      </div>
+      <div class="row">
+        <input id="email" placeholder="Email (or WhatsApp) — البريد أو واتساب" required />
+      </div>
+      <div class="row">
+        <select id="langPref" required>
+          <option value="">Preferred language — اللغة المفضلة</option>
+          <option>English / إنجليزي</option>
+          <option>Español / إسباني</option>
+          <option>Français / فرنسي</option>
+          <option>Other / أخرى</option>
+        </select>
+      </div>
+      <div class="row">
+        <textarea id="note" rows="3" placeholder="A short note — رسالة قصيرة (اختياري)"></textarea>
+      </div>
+      <div class="row">
+        <button class="btn btn-pink" type="submit">Send — أرسل</button>
+        <button class="btn btn-outline" type="button" onclick="clearForm()">Clear — مسح</button>
+      </div>
+      <div id="join-msg" class="small" style="margin-top:8px;color:green;display:none"></div>
+    </form>
+  </section>
+
+  <section id="contact">
+    <h2 id="contact-title">Contact — تواصل معنا</h2>
+    <div class="cards" style="margin-top:12px">
+      <div class="card">
+        <h3>Message</h3>
+        <p class="small">Email: speakup@example.com</p>
+      </div>
+      <div class="card">
+        <h3>Socials</h3>
+        <p class="small">Instagram / Pinterest / WhatsApp (add links here)</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div id="footer-text">Speak Up — نادي اللغات • Made with care 💖</div>
+  </footer>
+</div>
+
+<script>
+  function scrollToId(id){
+    const el = document.getElementById(id);
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  function setLang(l){
+    const site = document.getElementById('site');
+    if(l === 'ar'){
+      site.setAttribute('dir','rtl');
+      document.getElementById('brand-title').textContent = 'Speak Up';
+      document.getElementById('brand-sub').textContent = 'نادي اللغات';
+      document.getElementById('hero-title').textContent = 'مرحبًا في Speak Up — نادي اللغات';
+      document.getElementById('hero-sub').textContent = 'مكان لطيف لتعلم وممارسة اللغات والتعارف.';
+      document.getElementById('cta-join').textContent = 'انضم للنادي';
+      document.getElementById('cta-langs').textContent = 'شوف اللغات';
+      document.getElementById('about-title').textContent = 'عن النادي';
+      document.getElementById('about-text').textContent = 'نحن نادي مرح نتعلم اللغات بالممارسة، ألعاب، ومحاضرات قصيرة وجلسات أسبوعية.';
+      document.getElementById('langs-title').textContent = 'اللغات';
+      document.getElementById('join-title').textContent = 'انضم للنادي';
+      document.getElementById('join-sub').textContent = 'اعبي النموذج وسنتواصل معك.';
+      document.getElementById('contact-title').textContent = 'تواصل معنا';
+      document.getElementById('footer-text').textContent = 'Speak Up — نادي اللغات • صنع بحب 💖';
+    } else {
+      site.setAttribute('dir','ltr');
+      document.getElementById('brand-title').textContent = 'Speak Up';
+      document.getElementById('brand-sub').textContent = 'Language Club';
+      document.getElementById('hero-title').textContent = 'Welcome to Speak Up — Language Club';
+      document.getElementById('hero-sub').textContent = 'A cute safe space to practise speaking and make friends.';
+      document.getElementById('cta-join').textContent = 'Join the Club';
+      document.getElementById('cta-langs').textContent = 'See Languages';
+      document.getElementById('about-title').textContent = 'About';
+      document.getElementById('about-text').textContent = 'Speak Up is a friendly club where members practice speaking in different languages through games, short conversations and weekly meetups.';
+      document.getElementById('langs-title').textContent = 'Languages';
+      document.getElementById('join-title').textContent = 'Join the Club';
+      document.getElementById('join-sub').textContent = "Fill this quick form and we'll contact you.";
+      document.getElementById('contact-title').textContent = 'Contact';
+      document.getElementById('footer-text').textContent = 'Speak Up — Language Club • Made with care 💖';
+    }
+  }
+
+  function handleJoin(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const lang = document.getElementById('langPref').value;
+    if(!name || !email || !lang){ alert('Please fill required fields'); return; }
+    // since no backend, just show success message and reset
+    const msg = document.getElementById('join-msg');
+    msg.style.display = 'block';
+    msg.textContent = (document.getElementById('site').getAttribute('dir')==='rtl')
+      ? 'تم استلام طلبك! سنتواصل معك قريبًا 🌷'
+      : 'Thanks — we received your request! We will contact you soon 🌷';
+    setTimeout(()=>{ msg.style.display='none'; clearForm(); }, 6000);
+  }
+
+  function clearForm(){
+    document.getElementById('name').value='';
+    document.getElementById('email').value='';
+    document.getElementById('langPref').selectedIndex=0;
+    document.getElementById('note').value='';
+    const msg = document.getElementById('join-msg');
+    msg.style.display='none';
+  }
+
+  // set initial language to Arabic (user prefers Saudi dialect)
+  setLang('ar');
+</script>
+</body>
+</html>
